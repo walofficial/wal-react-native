@@ -333,7 +333,7 @@ export default function CreatePost() {
       if (navigationTargetContentType) {
         router.back();
         router.replace({
-          pathname: `/(tabs)/(fact-check)/[feedId]`,
+          pathname: `/(tabs)/(fact-check)`,
           params: {
             feedId,
             content_type: 'last24h',
@@ -341,7 +341,7 @@ export default function CreatePost() {
         });
       } else if (isShareIntent) {
         router.navigate({
-          pathname: `/(tabs)/(fact-check)/[feedId]`,
+          pathname: `/(tabs)/(fact-check)`,
           params: {
             feedId,
             content_type: 'social_media_only', // Default for share intent if no specific link

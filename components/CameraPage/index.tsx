@@ -503,7 +503,7 @@ export default function CameraPage(): React.ReactElement {
           onPress={() => {
             dismiss('all');
             router.navigate({
-              pathname: '/(tabs)/(home)/[feedId]',
+              pathname: '/(tabs)/(home)',
               params: {
                 feedId: feedId as string,
               },

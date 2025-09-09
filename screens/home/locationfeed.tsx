@@ -5,9 +5,11 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useNotifications } from '@/components/EnableNotifications/useNotifications';
 import { useTheme, Theme } from '@/lib/theme';
 import ScrollableFeedProvider from '@/components/ScrollableFeedProvider';
-import { useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams, usePathname } from 'expo-router';
 
 function LocationFeedScreen() {
+  const pathname = usePathname();
+  console.log('pathname', pathname);
   // Extract navigation params at screen level, outside scroll context
   const { feedId, content_type } = useLocalSearchParams<{
     feedId: string;

@@ -47,9 +47,7 @@ export function ListEmptyComponent({
     <Text style={styles.emptyText}>{'...'}</Text>
   ) : (
     <View style={styles.mainContainer}>
-      <Text style={styles.instructionText}>
-        {t('common.go_to_location_to_post')}
-      </Text>
+      <Text style={styles.instructionText}>...</Text>
       {selectedLocation &&
         selectedLocation.task &&
         selectedLocation.nearest_location && (

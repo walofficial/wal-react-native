@@ -78,7 +78,13 @@ export default function RegisterView() {
   const { error: errorToast } = useToast();
 
   const updateUserMutation = useMutation({
-    onMutate: ({ gender, username, date_of_birth }) => {
+    mutationFn: (values: FormValues) =>
+      updateUser({
+        body: {
+          ...values,
+        },
+      }),
+    onSuccess: () => {
       setAuthUser({
         ...user,
         date_of_birth,
@@ -86,13 +92,6 @@ export default function RegisterView() {
         username,
       });
     },
-    mutationFn: (values: FormValues) =>
-      updateUser({
-        body: {
-          ...values,
-        },
-      }),
-    onSuccess: () => {},
     onError: (error) => {
       console.log('error', error);
       errorToast({

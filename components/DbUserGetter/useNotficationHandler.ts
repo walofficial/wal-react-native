@@ -149,7 +149,7 @@ export function useNotificationHandler() {
 
     if (feedId) {
       router.navigate({
-        pathname: '/(tabs)/(home)/[feedId]',
+        pathname: '/(tabs)/(home)',
         params: {
           feedId: feedId,
         },

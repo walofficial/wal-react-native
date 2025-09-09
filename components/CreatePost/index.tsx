@@ -23,7 +23,7 @@ export default function CreatePost({ disabled, feedId }: CreatePostProps) {
       ]}
       onPress={() => {
         router.push({
-          pathname: `/(tabs)/(home)/[feedId]/create-post`,
+          pathname: `/(tabs)/(home)/create-post`,
           params: {
             feedId,
             disableImagePicker: 'true',
