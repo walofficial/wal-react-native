@@ -135,7 +135,7 @@ function ProfileHeader({
     if (locationData.feeds_at_location?.find((task) => task.id === tabKey)) {
       // Navigate to task at location
       router.navigate({
-        pathname: '/(tabs)/(home)/[feedId]',
+        pathname: '/(tabs)/(home)',
         params: {
           feedId: tabKey,
         },
@@ -158,7 +158,7 @@ function ProfileHeader({
       );
       if (nearTask) {
         router.navigate({
-          pathname: '/(tabs)/(home)/[feedId]',
+          pathname: '/(tabs)/(home)',
           params: {
             feedId: actualfeedId,
           },

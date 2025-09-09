@@ -185,6 +185,7 @@ export default function RootLayout() {
 
     return () => subscription.remove();
   }, []);
+  console.log('appLocale2', appLocale);
   // You can keep the splash screen open, or render a loading screen like we do here.
   return (
     <OnboardingProvider>

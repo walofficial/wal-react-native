@@ -22,7 +22,7 @@ export default function LiveStreamPage() {
         roomName={room_name}
         onDisconnect={() => {
           router.replace({
-            pathname: '/(tabs)/(home)/[feedId]',
+            pathname: '/(tabs)/(home)',
             params: {
               feedId: feedId as string,
             },

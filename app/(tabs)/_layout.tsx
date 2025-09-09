@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
 export default function TabLayout() {
   const pathname = usePathname();
   const isRecord = pathname.includes('record');
-  const { factCheckFeedId, newsFeedId } = useFeeds();
+  const { factCheckFeedId } = useFeeds();
   const { isDarkColorScheme } = useColorScheme();
 
   // Track screen changes and update user properties
@@ -107,6 +107,7 @@ export default function TabLayout() {
       app_language: getCurrentLocale?.() || 'en',
     });
   }, [pathname]);
+
   const theme = useTheme();
   // Theme-aware tab colors
   const TAB_COLORS = {
@@ -189,7 +190,7 @@ export default function TabLayout() {
 
         // Navigate to create-post-shareintent for any shared content (text or images)
         router.navigate({
-          pathname: `/(tabs)/(fact-check)/[feedId]/create-post-shareintent`,
+          pathname: `/(tabs)/(fact-check)/create-post-shareintent`,
           params,
         });
       }
@@ -209,7 +210,6 @@ export default function TabLayout() {
       };
     }
   }, [pathname]);
-
   // You can keep the splash screen open, or render a loading screen like we do here.
   if (isLoading) {
     return null;
@@ -270,7 +270,6 @@ export default function TabLayout() {
       </SidebarLayout>
     );
   }
-
   // Otherwise, default to existing tabs on mobile.
   return (
     <DbUserGetter>
@@ -278,7 +277,6 @@ export default function TabLayout() {
         <HeaderTransformProvider>
           <BottomSheetModalProvider>
             <Tabs
-              // initialRouteName={`(news)`}
               backBehavior="initialRoute"
               screenOptions={{
                 lazy: true,
@@ -299,14 +297,6 @@ export default function TabLayout() {
               <Tabs.Screen
                 name="(news)"
                 options={{
-                  href: newsFeedId
-                    ? {
-                        pathname: '/(tabs)/(news)/[feedId]',
-                        params: {
-                          feedId: newsFeedId,
-                        },
-                      }
-                    : null,
                   tabBarIcon: ({ color, focused }) => (
                     <TabBarIcon
                       size={24}
@@ -322,14 +312,6 @@ export default function TabLayout() {
               <Tabs.Screen
                 name="(fact-check)"
                 options={{
-                  href: factCheckFeedId
-                    ? {
-                        pathname: '/(tabs)/(fact-check)/[feedId]',
-                        params: {
-                          feedId: factCheckFeedId,
-                        },
-                      }
-                    : null,
                   tabBarIcon: ({ color, focused }) => (
                     <TabBarIcon
                       size={24}

@@ -216,7 +216,7 @@ export default function MediaPage(): React.ReactElement {
       videoRef.current.unloadAsync();
     }
     router.navigate({
-      pathname: '/(tabs)/(home)/[feedId]',
+      pathname: '/(tabs)/(home)',
       params: {
         feedId: feedId as string,
       },
