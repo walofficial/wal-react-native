@@ -28,6 +28,7 @@ function LocationFeedScreen() {
       <GestureHandlerRootView style={styles.container}>
         <LocationFeed
           feedId={feedId as string}
+          fullScreenMode={true}
           content_type={
             (content_type as
               | 'last24h'

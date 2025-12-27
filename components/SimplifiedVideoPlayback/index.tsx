@@ -381,7 +381,7 @@ const SimplifiedVideoPlayback: React.FC<SimplifiedVideoPlaybackProps> = ({
         </View>
       )}
 
-      {renderDevInfo}
+      {/* {renderDevInfo} */}
     </ConstrainedVideo>
   );
 };
