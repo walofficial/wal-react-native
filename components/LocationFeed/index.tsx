@@ -26,6 +26,7 @@ import FeedItem from '../FeedItem';
 import NewsCardItem from '../NewsCard/NewsCardItem';
 import { getVideoSrc } from '@/lib/utils';
 import PostsFeed from '../PostsFeed';
+import { FullScreenPostsFeed } from '../FullScreenFeed';
 import { scrollToTopState } from '@/lib/atoms/location';
 import { useRouter, usePathname } from 'expo-router';
 import { useLightboxControls } from '@/lib/lightbox/lightbox';
@@ -49,11 +50,14 @@ type Location = {
 interface LocationFeedProps {
   feedId: string;
   content_type?: 'last24h' | 'youtube_only' | 'social_media_only';
+  /** Enable full-screen Locket-style feed with animated blur transitions */
+  fullScreenMode?: boolean;
 }
 
 export default function LocationFeed({
   feedId,
   content_type,
+  fullScreenMode = false,
 }: LocationFeedProps) {
   const { isUserInSelectedLocation, selectedLocation, isGettingLocation } =
     useIsUserInSelectedLocation();
@@ -216,16 +220,6 @@ export default function LocationFeed({
     ({ item, index }: { item: LocationFeedPost; index: number }) => {
       const { last_modified_date } = item;
 
-      // Check if this is a generated news item
-      if (item.is_generated_news) {
-        return (
-          <NewsCardItem
-            key={item.id}
-            item={item}
-            onPress={handleNavigateToVerification}
-          />
-        );
-      }
       // Default FeedItem rendering for regular posts
       return (
         <FeedItem
@@ -290,6 +284,31 @@ export default function LocationFeed({
   const listHeader = useCallback(() => {
     return <HorizontalAnonList feedId={feedId as string} />;
   }, [feedId]);
+
+  // Full-screen Locket-style feed mode
+  if (fullScreenMode) {
+    return (
+      <FullScreenPostsFeed
+        data={items}
+        onEndReached={loadMore}
+        onRefresh={enhancedRefetch}
+        isRefetching={isRefetching}
+        ListHeaderComponent={<HorizontalAnonList feedId={feedId as string} />}
+        headerHeight={100}
+        ListEmptyComponent={
+          <ListEmptyComponent
+            isFetching={isFetching}
+            isGettingLocation={isGettingLocation}
+            isUserInSelectedLocation={isUserInSelectedLocation}
+            selectedLocation={selectedLocation as Location}
+            handleOpenMap={handleOpenMap}
+          />
+        }
+      />
+    );
+  }
+
+  // Default traditional feed mode
   return (
     <>
       <PostsFeed
@@ -314,16 +333,6 @@ export default function LocationFeed({
         isRefetching={isRefetching}
         refetch={enhancedRefetch}
       />
-
-      {!isWeb && (
-        <Suspense fallback={null}>
-          <Animated.View style={bottomActionsStyle}>
-            <BottomLocationActions
-              isUserInSelectedLocation={isUserInSelectedLocation}
-            />
-          </Animated.View>
-        </Suspense>
-      )}
     </>
   );
 }

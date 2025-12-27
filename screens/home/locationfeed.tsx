@@ -23,7 +23,7 @@ function LocationFeedScreen() {
     <Suspense fallback={<ActivityIndicator />}>
       <GestureHandlerRootView style={styles.container}>
         <ScrollableFeedProvider>
-          <LocationFeed feedId={feedId as string} />
+          <LocationFeed feedId={feedId as string} fullScreenMode={true} />
         </ScrollableFeedProvider>
       </GestureHandlerRootView>
     </Suspense>

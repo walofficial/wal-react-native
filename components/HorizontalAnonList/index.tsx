@@ -110,9 +110,7 @@ const styles = StyleSheet.create({
   container: {
     width: '100%',
   },
-  headerRow: {
-    borderBottomWidth: StyleSheet.hairlineWidth,
-  },
+  headerRow: {},
   scrollContent: {
     paddingHorizontal: 12,
     paddingTop: 10,
