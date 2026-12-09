@@ -32,7 +32,7 @@ import {
   shareAsync,
 } from 'expo-sharing';
 import { StatusBarBlurBackground } from '@/components/CameraPage/StatusBarBlurBackground';
-import { useIsFocused } from '@react-navigation/core';
+import { useIsFocused } from "expo-router/react-navigation";
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import SubmitButton from '@/components/SubmitButton';
 import ChatSubmitButton from '@/components/SubmitButton/ChatSubmitButton';

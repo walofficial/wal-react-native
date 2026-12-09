@@ -49,11 +49,13 @@ type Location = {
 interface LocationFeedProps {
   feedId: string;
   content_type?: 'last24h' | 'youtube_only' | 'social_media_only';
+  hideBottomActions?: boolean;
 }
 
 export default function LocationFeed({
   feedId,
   content_type,
+  hideBottomActions,
 }: LocationFeedProps) {
   const { isUserInSelectedLocation, selectedLocation, isGettingLocation } =
     useIsUserInSelectedLocation();
@@ -316,7 +318,7 @@ export default function LocationFeed({
         refetch={enhancedRefetch}
       />
 
-      {!isWeb && (
+      {!isWeb && !hideBottomActions && (
         <Suspense fallback={null}>
           <Animated.View style={bottomActionsStyle}>
             <BottomLocationActions

@@ -1,10 +1,8 @@
 const IS_DEV = process.env.EXPO_PUBLIC_IS_DEV === 'true';
-// Keep app version in sync with package.json
-// Expo config is executed in Node; requiring JSON here is safe and supported
 const pkg = require('./package.json');
 
-export const app_name_slug = 'wal';
-export const app_name = IS_DEV ? 'WAL DEV' : 'WAL';
+const app_name_slug = 'wal';
+const app_name = IS_DEV ? 'WAL DEV' : 'WAL';
 const ios_bundle_identifier = IS_DEV
   ? 'com.greetai.mentdev'
   : 'com.greetai.ment';
@@ -91,7 +89,7 @@ const pluginsList = [
     'expo-build-properties',
     {
       ios: {
-        deploymentTarget: '15.1',
+        deploymentTarget: '16.4',
         reactNativeReleaseLevel: 'experimental',
       },
       android: {
@@ -132,7 +130,7 @@ const DISABLE_FIREBASE = true;
 //   pluginsList.push('@react-native-firebase/app');
 // }
 
-export default {
+module.exports = {
   expo: {
     newArchEnabled: true,
     platforms: ['ios', 'android', 'web'],

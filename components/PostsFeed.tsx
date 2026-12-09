@@ -8,7 +8,7 @@ import {
 import { useAtomValue } from 'jotai';
 import { isWeb } from '@/lib/platform';
 import { List, ListMethods } from './List';
-import { useScrollToTop } from '@react-navigation/native';
+import { useScrollToTop } from "expo-router/react-navigation";
 import useFeeds from '@/hooks/useFeeds';
 
 interface PostsFeedProps<T> {

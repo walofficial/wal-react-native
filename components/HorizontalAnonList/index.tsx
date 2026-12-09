@@ -6,7 +6,7 @@ import useLiveUser from '@/hooks/useLiveUser';
 import useAuth from '@/hooks/useAuth';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { useTheme } from '@/lib/theme';
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused } from "expo-router/react-navigation";
 import { getLiveUsersOptions } from '@/lib/api/generated/@tanstack/react-query.gen';
 import { trackEvent } from '@/lib/analytics';
 import { UserLiveItemSkeleton } from '@/components/UserLiveItem';

@@ -29,6 +29,18 @@ export default function useLocationsInfo(
     staleTime: 1000 * 60 * 5,
   });
 
+  console.log('[LOGIN-DEBUG][useLocationsInfo] state:', {
+    categoryId,
+    enabledProp: enabled,
+    hasLocation: !!location,
+    hasErrorMsg: !!errorMsg,
+    isGettingLocation,
+    queryEnabled: !!categoryId && enabled && (!!location || !!errorMsg),
+    locationsIsFetching,
+    hasLocationsData: !!locations,
+    locationsError: locationsError ? String(locationsError) : null,
+  });
+
   return {
     data: locations || {
       nearest_feeds: [],

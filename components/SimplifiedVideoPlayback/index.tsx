@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import { BlueskyVideoView } from '@haileyok/bluesky-video';
 import { convertToCDNUrl } from '@/lib/utils';
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused } from "expo-router/react-navigation";
 import MuteButton from '../MuteButton';
 import { useGlobalMute } from '@/hooks/useGlobalMute';
 import { isDev } from '@/lib/api/config';

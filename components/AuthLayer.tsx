@@ -141,8 +141,14 @@ export default function AuthLayer({ children }: { children: React.ReactNode }) {
   // Fetch user data
   useEffect(() => {
     async function fetchUser() {
-      if (!session) return;
+      if (!session) {
+        console.log('[LOGIN-DEBUG][AuthLayer] fetchUser skipped — no session');
+        return;
+      }
       try {
+        console.log(
+          '[LOGIN-DEBUG][AuthLayer] fetchUser START — calling getUser()',
+        );
         setUserIsLoading(true);
 
         const dbUser = await retryWithBackoff(
@@ -163,10 +169,21 @@ export default function AuthLayer({ children }: { children: React.ReactNode }) {
           },
         );
 
+        console.log(
+          '[LOGIN-DEBUG][AuthLayer] fetchUser SUCCESS — user id=',
+          dbUser.data?.id,
+          'registered=',
+          dbUser.data ? isUserRegistered(dbUser.data) : null,
+        );
         setUserIsLoading(false);
         setUser(dbUser.data);
         // Get region so that application knows which feed ids to load
       } catch (e: any) {
+        console.log(
+          '[LOGIN-DEBUG][AuthLayer] fetchUser ERROR status=',
+          e?.response?.status,
+          e,
+        );
         if (e.response?.status === 404) {
           const supabaseUser = await supabase.auth.getUser();
           if (supabaseUser.data.user?.id) {
@@ -213,6 +230,14 @@ export default function AuthLayer({ children }: { children: React.ReactNode }) {
       });
 
     supabase.auth.onAuthStateChange((_event, session) => {
+      console.log(
+        '[LOGIN-DEBUG][AuthLayer] onAuthStateChange event=',
+        _event,
+        'hasSession=',
+        !!session,
+        'userId=',
+        session?.user?.id,
+      );
       if (_event === 'SIGNED_OUT') {
         ProtocolService.clearKeys();
         setUser(undefined);

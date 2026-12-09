@@ -21,7 +21,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import ProtocolService from '@/lib/services/ProtocolService';
 import { getDeviceId } from '@/lib/device-id';
 import useAuth from '@/hooks/useAuth';
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused } from "expo-router/react-navigation";
 import { AppState } from 'react-native';
 import {
   getMessagesChatMessagesGetInfiniteOptions,

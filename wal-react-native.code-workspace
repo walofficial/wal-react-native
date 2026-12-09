@@ -1,14 +1,11 @@
 {
-  "folders": [
-    {
-      "path": "."
-    },
-    {
-      "path": "../wal-server"
-    },
-    {
-      "path": "../carnoles"
-    }
-  ],
-  "settings": {},
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../wal-server"
+		}
+	],
+	"settings": {}
 }

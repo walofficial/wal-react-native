@@ -26,7 +26,12 @@ export default function TaskScrollableView() {
   // Prefetch chat and profile data for other tabs
   usePrefetchOtherTabs();
 
-  console.log(defaultFeedId);
+  console.log('[LOGIN-DEBUG][home/index] render decision:', {
+    isFetching,
+    errorMsg,
+    defaultFeedId,
+    willRedirect: !isFetching && !errorMsg && !!defaultFeedId,
+  });
   if (!isFetching && !errorMsg && !!defaultFeedId) {
     return (
       <Redirect

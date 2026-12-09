@@ -54,26 +54,61 @@ export default function useLocation() {
   useEffect(() => {
     let locationSubscription: Location.LocationSubscription | null = null;
 
+    console.log(
+      '[LOGIN-DEBUG][useLocation] effect run. segments=',
+      JSON.stringify(segments),
+      'permissionResponse=',
+      permissionResponse
+        ? { status: permissionResponse.status, granted: permissionResponse.granted }
+        : null,
+    );
+
     (async () => {
       // @ts-ignore
       if (!segments.includes('(home)') && !segments.includes('record')) {
+        console.log(
+          '[LOGIN-DEBUG][useLocation] EARLY RETURN — segments does not include "(home)" or "record". isGettingLocation stays TRUE. segments=',
+          JSON.stringify(segments),
+        );
         return;
       }
+      console.log(
+        '[LOGIN-DEBUG][useLocation] passed segments guard, proceeding to permissions/GPS',
+      );
       try {
         // Check if we already have permissions, if not request them
         if (!permissionResponse || !permissionResponse.granted) {
+          console.log(
+            '[LOGIN-DEBUG][useLocation] requesting foreground permission...',
+          );
           const { status } = await requestPermission();
+          console.log(
+            '[LOGIN-DEBUG][useLocation] permission request result status=',
+            status,
+          );
           if (status !== 'granted') {
+            console.log(
+              '[LOGIN-DEBUG][useLocation] permission NOT granted -> setErrorMsg + isGettingLocation=false',
+            );
             setErrorMsg(t('common.location_permission_needed'));
             setIsGettingLocation(false);
             return;
           }
         }
 
+        console.log(
+          '[LOGIN-DEBUG][useLocation] calling getCurrentPositionAsync...',
+        );
         // Get the current position first for immediate feedback
         const currentPosition = await Location.getCurrentPositionAsync({
           accuracy: Location.Accuracy.Balanced,
         });
+        console.log(
+          '[LOGIN-DEBUG][useLocation] got position lat=',
+          currentPosition.coords.latitude,
+          'lng=',
+          currentPosition.coords.longitude,
+        );
 
         // Format latitude and longitude to 10 decimal places
         const formattedCurrentPosition = {
@@ -87,6 +122,9 @@ export default function useLocation() {
 
         setLocation(formattedCurrentPosition);
         setIsGettingLocation(false);
+        console.log(
+          '[LOGIN-DEBUG][useLocation] location set, isGettingLocation=false',
+        );
         showLocationDebugToast(currentPosition.coords, true);
 
         // Then start watching for position updates
@@ -112,6 +150,10 @@ export default function useLocation() {
           },
         );
       } catch (error) {
+        console.log(
+          '[LOGIN-DEBUG][useLocation] ERROR getting location:',
+          error,
+        );
         setIsGettingLocation(false);
         errorToast({
           title: t('common.location_check_failed_gps'),
