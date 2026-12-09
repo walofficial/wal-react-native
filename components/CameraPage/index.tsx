@@ -52,7 +52,7 @@ import Reanimated, {
 import { useIsForeground } from '../../hooks/useIsForeground';
 import { StatusBarBlurBackground } from './StatusBarBlurBackground';
 import IonIcon from '@expo/vector-icons/Ionicons';
-import { useIsFocused } from '@react-navigation/core';
+import { useIsFocused } from "expo-router/react-navigation";
 import { usePreferredCameraDevice } from '../../hooks/usePreferredCameraDevice';
 import { CaptureButton } from './CaptureButton';
 import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';

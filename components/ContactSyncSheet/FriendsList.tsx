@@ -11,7 +11,7 @@ import ContactListHeader from './ContactListHeader';
 import ContactSyncFriendItem from './ContactSyncFriendItem';
 import { checkedCountAtom, displayedContactsAtom } from './atom';
 import { useSetAtom } from 'jotai';
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused } from "expo-router/react-navigation";
 import useUnblockMutation from '@/hooks/useUnblockMutation';
 import {
   checkRegisteredUsersQueryKey,

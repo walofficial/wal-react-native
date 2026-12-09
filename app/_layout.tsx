@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Slot, Stack, useNavigationContainerRef } from 'expo-router';
+import { Slot, Stack } from 'expo-router';
 import * as React from 'react';
 import { AppState, AppStateStatus, Platform } from 'react-native';
 import { NAV_THEME } from '~/lib/constants';
@@ -29,19 +29,15 @@ import {
   DarkTheme,
   DefaultTheme,
   ThemeProvider as NavigationThemeProvider,
-} from '@react-navigation/native';
+} from "expo-router/react-navigation";
 import { appLocaleAtom } from '@/hooks/useAppLocalization';
 import { getCurrentLocale, setLocale } from '@/lib/i18n';
 import StatusBarRenderer from '@/components/StatusBarRenderer';
-import { useReactNavigationDevTools } from '@dev-plugins/react-navigation';
 import { useSyncQueriesExternal } from 'react-query-external-sync';
 import * as ExpoDevice from 'expo-device';
 import * as NavigationBar from 'expo-navigation-bar';
 function AppLocaleGate({ children }: { children: React.ReactNode }) {
   useNotificationHandler();
-  const navigationRef = useNavigationContainerRef();
-
-  useReactNavigationDevTools(navigationRef);
 
   const [appLocale, setAppLocale] = useAtom(appLocaleAtom);
 

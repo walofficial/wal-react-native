@@ -9,8 +9,7 @@ export function redirectSystemPath({
 }) {
   try {
     if (path.includes(`dataUrl=${getShareExtensionKey()}`)) {
-      // redirect to the ShareIntent Screen to handle data with the hook
-      return '/(tabs)/shareintent';
+      return '/(tabs)/(news)/shareintent';
     }
     return path;
   } catch {

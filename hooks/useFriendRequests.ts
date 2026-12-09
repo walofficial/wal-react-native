@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused } from "expo-router/react-navigation";
 import { getFriendRequestsOptions } from '@/lib/api/generated/@tanstack/react-query.gen';
 
 export function useFriendRequests() {

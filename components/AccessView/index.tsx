@@ -235,7 +235,7 @@ const SignupForm = forwardRef<any, AccessViewProps>(function SignupForm(
     // This callback is called when timer starts in TimerButton
   }, []);
 
-  const { error } = useToast();
+  const { error: showErrorToast } = useToast();
 
   const signupMutation = useMutation({
     mutationFn: async (values: z.infer<typeof formSchema>) => {
@@ -259,16 +259,36 @@ const SignupForm = forwardRef<any, AccessViewProps>(function SignupForm(
           phone: fullPhoneNumber,
         });
 
-        if (error?.message === 'User already registered') {
-          throw new Error(t('common.user_already_exists'));
-        } else if (!!error) {
+        if (error) {
+          console.error('[AccessView] signInWithOtp failed (send code)', {
+            phone: fullPhoneNumber,
+            status: error.status,
+            code: error.code,
+            name: error.name,
+            message: error.message,
+          });
+
+          if (error.message === 'User already registered') {
+            throw new Error(t('common.user_already_exists'));
+          }
           throw new Error(t('common.system_error_short'));
         }
         return data;
       }
+      const devPhoneNumber = selectedCountry.callingCode + values.phoneNumber;
       const { data, error } = await supabase.auth.signInWithOtp({
-        phone: values.phoneNumber,
+        phone: devPhoneNumber,
       });
+
+      if (error) {
+        console.error('[AccessView] signInWithOtp failed (send code, dev)', {
+          phone: devPhoneNumber,
+          status: error.status,
+          code: error.code,
+          name: error.name,
+          message: error.message,
+        });
+      }
 
       return data;
     },
@@ -279,10 +299,15 @@ const SignupForm = forwardRef<any, AccessViewProps>(function SignupForm(
         androidAutoSMSRef.current?.start();
       }
     },
-    onError: (error: any) => {
-      console.log('error', error);
-      error({ title: error.message || t('common.system_error') });
-      console.log(error);
+    onError: (mutationError: any) => {
+      console.error(
+        '[AccessView] send code mutation error',
+        mutationError?.message,
+        mutationError,
+      );
+      showErrorToast({
+        title: mutationError?.message || t('common.system_error'),
+      });
     },
   });
 
@@ -312,11 +337,23 @@ const SignupForm = forwardRef<any, AccessViewProps>(function SignupForm(
     queryFn: async () => {
       const phoneNumber = getCurrentPhoneNumber();
       const fullPhoneNumber = selectedCountry.callingCode + phoneNumber;
-      return await supabase.auth.verifyOtp({
+      const result = await supabase.auth.verifyOtp({
         phone: fullPhoneNumber,
         type: 'sms',
         token: pin!,
       });
+
+      if (result.error) {
+        console.error('[AccessView] verifyOtp failed (verify code)', {
+          phone: fullPhoneNumber,
+          status: result.error.status,
+          code: result.error.code,
+          name: result.error.name,
+          message: result.error.message,
+        });
+      }
+
+      return result;
     },
     enabled: pin?.length === 6,
   });
@@ -324,7 +361,7 @@ const SignupForm = forwardRef<any, AccessViewProps>(function SignupForm(
   useEffect(() => {
     if (access && access.error) {
       if (access.error.message === 'Token has expired or is invalid') {
-        error({
+        showErrorToast({
           title: t('common.invalid_code_try_again'),
         });
       }

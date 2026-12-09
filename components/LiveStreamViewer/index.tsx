@@ -21,14 +21,13 @@ import {
 } from 'react-native';
 import useLiveStreamToken from './useLiveStreamToken';
 import { Track } from 'livekit-client';
-import { router } from 'expo-router';
-import { useRouter } from 'expo-router';
+import { router, useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import TopGradient from '../VideoPlayback/TopGradient';
 import CloseButton from '../CloseButton';
 import { FontSizes } from '@/lib/theme';
 import { t } from '@/lib/i18n';
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused } from "expo-router/react-navigation";
 
 // Component for constraining video to portrait aspect ratio
 function ConstrainedLiveVideo({ children }: { children: React.ReactNode }) {

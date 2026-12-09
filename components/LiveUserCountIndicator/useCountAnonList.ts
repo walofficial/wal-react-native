@@ -1,5 +1,5 @@
 import { countLiveUsersOptions } from '@/lib/api/generated/@tanstack/react-query.gen';
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused } from "expo-router/react-navigation";
 import { useQuery } from '@tanstack/react-query';
 
 function useCountAnonList(feedId: string) {

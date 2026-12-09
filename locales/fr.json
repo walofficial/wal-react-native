@@ -39,7 +39,8 @@
     "comment_placeholder": "Ajouter un commentaire...",
     "comment_field_accessibility_label": "Champ de commentaire",
     "comment_field_accessibility_hint": "Entrez votre commentaire ici",
-    "commenting_on": "Commenter la publication de @{{username}}"
+    "commenting_on": "Commenter la publication de @{{username}}",
+    "news_feed": "Actualités"
   },
   "profile": {
     "add_bio": "Ajouter une bio",

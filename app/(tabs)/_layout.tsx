@@ -238,6 +238,13 @@ export default function TabLayout() {
       };
     }
   }, [pathname]);
+  console.log('[LOGIN-DEBUG][tabs/_layout] gate:', {
+    isLoading,
+    hasSession: !!session,
+    userIsLoading,
+    hasUser: !!user,
+    userRegistered: user ? isUserRegistered(user) : null,
+  });
   // You can keep the splash screen open, or render a loading screen like we do here.
   if (isLoading) {
     return null;
@@ -342,6 +349,21 @@ export default function TabLayout() {
                 }}
               />
               <Tabs.Screen
+                name="(news)"
+                options={{
+                  tabBarIcon: ({ focused }) => (
+                    <TabBarIcon
+                      size={24}
+                      name={focused ? 'globe' : 'globe-outline'}
+                      color={focused ? TAB_COLORS.active : TAB_COLORS.inactive}
+                      style={
+                        focused ? { transform: [{ scale: 1.15 }] } : undefined
+                      }
+                    />
+                  ),
+                }}
+              />
+              <Tabs.Screen
                 name="(chat-list)"
                 options={{
                   tabBarIcon: ({ focused }) => (
@@ -351,6 +373,12 @@ export default function TabLayout() {
                       color={focused ? TAB_COLORS.active : TAB_COLORS.inactive}
                     />
                   ),
+                }}
+              />
+              <Tabs.Screen
+                name="(home,news,user)"
+                options={{
+                  href: null,
                 }}
               />
               <Tabs.Screen

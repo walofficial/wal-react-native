@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
 import { isWeb } from '@/lib/platform';
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused } from "expo-router/react-navigation";
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState, useMemo } from 'react';
 import { useAtomValue } from 'jotai';
